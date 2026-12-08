@@ -32,6 +32,10 @@ fun getOneOfSerializer() = SerializersModule {
         subclass(ArtworkLibrariesResourceObject::class, ArtworkLibrariesResourceObject.serializer())
         subclass(ArtworksResourceObject::class, ArtworksResourceObject.serializer())
         subclass(
+            CatalogSubscriptionProductsResourceObject::class,
+            CatalogSubscriptionProductsResourceObject.serializer(),
+        )
+        subclass(
             ChangeEventStreamsResourceObject::class,
             ChangeEventStreamsResourceObject.serializer(),
         )
@@ -222,6 +226,7 @@ fun getOneOfSerializer() = SerializersModule {
             UserRecommendationBlocksResourceObject.serializer(),
         )
         subclass(UserReportsResourceObject::class, UserReportsResourceObject.serializer())
+        subclass(UserRewindsResourceObject::class, UserRewindsResourceObject.serializer())
         subclass(
             UserSubscriptionPriceChangesResourceObject::class,
             UserSubscriptionPriceChangesResourceObject.serializer(),
@@ -232,5 +237,9 @@ fun getOneOfSerializer() = SerializersModule {
         subclass(ViewerContextsResourceObject::class, ViewerContextsResourceObject.serializer())
     }
     contextual(LyricsProvider::class, LyricsProviderSerializer)
+    polymorphic(PriceBilling::class) {
+        subclass(OneTimePriceBilling::class, OneTimePriceBilling.serializer())
+        subclass(RecurringPriceBilling::class, RecurringPriceBilling.serializer())
+    }
     contextual(UserFeedItemActivityDetails::class, UserFeedItemActivityDetailsSerializer)
 }
